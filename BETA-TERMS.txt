@@ -12,6 +12,10 @@ Sequentia Nexus is in beta. These terms apply to the beta versions.
 2. What you may not do. Do not copy, share or publish the program's steps,
    decompile, disassemble or modify the program, or try to get around the
    licence check. The steps carry marks of the licence they were sent to.
+   The same applies to the AI models made by SeqNex that come with the
+   program (for example the model that finds the end credits): do not
+   extract, copy, publish or reuse their weights or data, and do not use
+   them to train or improve other models.
 
 3. Revocation. SeqNex may revoke any beta licence at any time, in particular
    at the end of the beta or when these terms are not respected. Abuse of the
@@ -30,9 +34,15 @@ Sequentia Nexus is in beta. These terms apply to the beta versions.
    of activations and starts. If you get a key from the beta page, the server
    also keeps, with the key, a code calculated from your IP address (not the
    address itself), and a log of the page's requests for 30 days, to apply
-   the limits of the page. Nothing else about you or your videos leaves
-   your PC, except what you upload yourself with the "Upload to server" step,
-   to your own server.
+   the limits of the page. If you switch on Preferences > Contributions (off
+   by default), the corrections of the end credits you save in "Chapters to
+   check" are also sent to the licence server: numbers that describe the end
+   of the episode and where the credits start, with your licence key (to
+   drop every correction of a licence that sends wrong data); no picture, no
+   sound, no file name. They are used only to improve the program's model;
+   switching the option off stops it and deletes what was not sent yet.
+   Nothing else about you or your videos leaves your PC, except what you
+   upload yourself with the "Upload to server" step, to your own server.
 
 6. Third-party components. The program includes components under their own
    licences (see THIRD-PARTY-NOTICES.txt and the licenses folder). FFmpeg,

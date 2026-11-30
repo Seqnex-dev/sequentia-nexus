@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.91.8-0e639c">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.95.3-0e639c">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0e639c">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-d08a1e">
 </p>
@@ -131,6 +131,25 @@ every video in a folder. The result is a clean MKV with the audio and subtitles 
 - **Eleven languages**: English, Italian, French, German, Spanish, Portuguese (Portugal),
   Portuguese (Brazil), Romanian, Russian, Turkish and Simplified Chinese. Each language is one file in `languages/`, so a new one can be
   added without touching the code.
+
+## Built-in AI
+
+Every model runs on your PC: your videos never leave it.
+
+**Our own models**, trained by us and shipped encrypted with your licence (not open source):
+
+- **End credits finder**: trained on hundreds of episodes checked frame by frame, it finds where
+  the end credits start by comparing each episode with the rest of its season (the chapters of
+  *Automatic chapters*). Each correction you save in *Chapters to check* makes it better on your
+  series; with *Preferences → Contributions* on, your corrections (only numbers, no picture or
+  sound) are checked by us and help the next version.
+- **Next**: a second model trained only on films, for the end credits of movies; an upscaler for
+  old DVDs is in the works.
+
+**Open models** we chose and put to work, each with its own licence (see `THIRD-PARTY-NOTICES.txt`):
+Whisper (MIT, speech to subtitles), MADLAD-400 (Apache 2.0, subtitle translation), MiniLM
+(Apache 2.0, meaning of sentences), Silero VAD (MIT, where people speak), Tesseract (Apache 2.0,
+OCR of image subtitles).
 
 ## Screenshots
 
