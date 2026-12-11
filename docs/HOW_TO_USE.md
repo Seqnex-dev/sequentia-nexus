@@ -1,6 +1,6 @@
 # How to use Sequentia Nexus
 
-This guide covers version **0.95.3**. Sequentia Nexus is in beta: some parts may still change.
+This guide covers version **0.96.12**. Sequentia Nexus is in beta: some parts may still change.
 
 **Contents**
 
@@ -134,7 +134,7 @@ input, work and output folders. Then:
   The pre-flight window says so each time; to see it only in the log, untick
   **Warn when the movies or TV series input folder has no videos** (Preferences → Folders).
   An input folder that is not set at all counts as empty: you can leave the TV Series folder blank if you only process movies (or the other way round).
-  If an input folder no longer exists (for example a USB or network disk not connected), a window asks before the checks: **Retry**, **Change folder...** (saved in Preferences), **Skip this part** (Movies / TV Series only) or **Cancel**. If the Movies or TV Series input folder is not set but *Transfer audio and subtitles* has pairs of files in that part, you can **Choose input folder...** or **Go on with the pairs only**.
+  If an input folder no longer exists (for example a USB or network disk not connected), a window asks before the checks: **Retry**, **Change folder...** (saved in Preferences), **Skip this part** (Movies / TV Series only) or **Cancel**. If the Movies or TV Series input folder is not set but *Transfer audio and subtitles* has pairs of files in that part, you can **Choose input folder...** or **Go on with the pairs only**. The same happens with *Two folders (films or TV series)*, when no input folder is set: the videos of the step's two folders are enough to start.
 
 ### One folder for a download program
 
@@ -165,10 +165,11 @@ Every input folder (single folder, Movies, TV Series, automatic recognition, and
 
 **Preferences → Watched folder** processes by themselves the new videos of a folder, for example the *Extract to* folder of JDownloader. Tick **Watching on**, choose the folder and the workflow (**Open preset...** uses a saved preset: what you save in it later is used from the next round; **Edit workflow...** makes a copy of it that no longer follows the preset, as in the queues), and how many minutes the folder must stay without changes.
 
+- **Several folders**: like the servers, each watched folder has its tab (**+ Add folder**, **Delete folder**, ◀ ▶ for the order) with a label, the folder, **Watch this folder**, its own workflow and its output: **Use the output folders of Preferences → Folders** (on by default), or, off, **One folder for movies and series** or **Separate folders for movies and series** with their paths. The minutes, JDownloader and the chapters are common to all. Two watched folders cannot be the same folder or one inside the other; **Videos waiting** says which folder each video comes from and opens it with the workflow of that folder.
 - **When**: a round starts when nothing changed in the folder for those minutes (downloads go one at a time), and only with the videos ready: no program has them open, and no archive or `.part` file is left in their folder. With **Ask JDownloader** (its local API, see the **?**: no account, no password) a round starts a minute after JDownloader has nothing more to download or extract.
 - **How**: the videos run as a queue with that workflow, movies and episodes recognised from the names, in the output folders of **Folders**. A video is never processed twice: the program remembers the files done (a file that changes counts as new). A video that would ask a choice before the start (tracks without language, audio in another language, a disc) or that failed waits in **Tools → Videos waiting**: open it in the Queue to start it with the usual windows, try it again at the next round, or ignore it.
 - **Queues**: tick **Watch the folders of this queue** in a queue to watch its folders with its own workflow and output; its folders are saved with it and it comes back at the next start.
-- **Safety**: no round starts while you run a workflow or a queue; before a round the work and output folders need free space for twice the biggest new video, otherwise the videos wait and a message says so (also on Telegram, when on). *When done* (sleep, shut down) is not used by the rounds.
+- **Safety**: no round starts while you run a workflow or a queue; before a round the work folder needs free space for twice the biggest new video and the output folder for all the final files of the round (estimated as *Analyse the queues* does), otherwise the videos wait and a message says so (also on Telegram, when on). *When done* (sleep, shut down) is not used by the rounds. If a disk fills up all the same during a round, the round stops: the file cut off is deleted and its original kept.
 - **Next to the clock**: with the watching on, closing the window leaves the program next to the clock, still watching (right click → **Quit** to close it). The status bar says what the watching is doing. With videos waiting or failed (not taken again by themselves) it also says how many, for example *nothing new · 1 video waiting*. The notifications on screen of the rounds (bottom right) can be turned off with **Show the notifications of the rounds on screen (bottom right)**.
 - **Automatic / Pause / Start now** (the menu next to the eye in the status bar, also in the menu of the icon next to the clock): **Pause** starts no new round (one already going finishes); **Start now** looks at the folders at once without waiting for the minutes without changes, for example after copying videos yourself. A video still being copied or in a folder with archives still waits, and the status bar says how many. Every start of the program is on **Automatic**.
 - **Chapters to check**: a file whose chapters were not found for sure is not uploaded at the end of the round; it stays on this PC until you check it in **Tools → Chapters to check**, then it is uploaded by itself (**Wait for my check of the chapters before uploading a file**, on by default; off, it is uploaded at once). **Wait at most** sets a limit in hours (*no limit* = 0): when it runs out the file is uploaded with the proposed chapters, or without ours, as you choose. **Tell me on Telegram when a file waits for the chapters** sends a message (Telegram set in Notifications).
@@ -204,7 +205,7 @@ them in any order.
 
 | Goal | Steps |
 |---|---|
-| Keep the video, convert the audio to AC3 5.1, add clean subtitles | Extract audio and subtitles → Audio settings → Correct SRT files → Merge without re-encoding |
+| Keep the video, convert the audio to AC3 5.1, add clean subtitles | Extract audio and subtitles → Audio settings → Correct SRT & ASS → Merge without re-encoding |
 | Same, from a Blu-ray with image subtitles | add **Convert image subtitles to SRT** |
 | Re-encode the video too | use **Encode video + mux** instead of **Merge without re-encoding** |
 | Only get the audio and subtitles out of the videos | Extract audio and subtitles (alone) |
@@ -340,6 +341,8 @@ the workflow panel, when the input folders of the Preferences have files), then 
 one after the other. The button says what it will do: `▶ Start workflow + 2 queues`, or
 `▶ Start 2 queues` when the input folders of the Preferences are empty.
 
+Under the button a line says how many queues are ticked and, while they run, which job of how many is running. A queue ticked or added **while a workflow is already running** starts by itself when that one has finished (also during a run of queues: it joins at the end); a queue that has already run and stays ticked does not start again by itself. A queue whose only work is the pairs of **Transfer audio and subtitles** (files chosen in the step, or its two folders) starts without files of its own. A queue done without errors is unticked at the end (it stays in the list with its result and its log: tick it again to run it once more); a queue with errors stays ticked.
+
 The **Queue** button next to **Stop** (also *File → Queue...*, `Ctrl+Shift+Q`) opens the queue
 window. The program starts with no queue loaded.
 
@@ -353,13 +356,13 @@ window. The program starts with no queue loaded.
     editor**: the script catalog, the workflow and the parameters, as in the main window, with
     **Save changes** at the bottom. In the editor the *Movies* and *TV series* boxes are always
     there, and the lists of the steps that choose file by file (Aspect ratio per file, Sync per
-    subtitle, the rules of Correct SRT) show the files of this queue. **Save as preset...** saves
+    subtitle, the rules of Correct SRT & ASS) show the files of this queue. **Save as preset...** saves
     the workflow of the queue as a preset (the same name replaces it, a new name makes a new
     preset);
   - **Files**: the folders and single files to process, from any folder or disk: **Add files...**,
     **Add folder...**, or drop them **anywhere on the queue window** (on a queue: into that queue;
     elsewhere: into the open one). A folder means all its videos and discs, a file only that file; ×
-    takes one off. Under the list, how many videos there are (`5 videos: 2 films, 3 episodes`);
+    takes one off. Under the list, how many videos there are (`5 videos: 2 films, 3 episodes`). A folder added to a queue is read with its sub-folders at every level; untick **Read the sub-folders too** under the list to take only the files of the folder (the choice is saved with the queue);
   - **Output**: *As in the Preferences* (the output folders of *Preferences → Folders*, for films or
     for series) or *This folder*. The work folder is always the one of the Preferences;
   - **Upload**, only when the workflow has **Upload to server**: with several servers, the servers
@@ -407,7 +410,7 @@ nothing was changed, *Changed copy of the preset "Movies 1080p"* after **Edit wo
 ![The workflow editor of a queue](images/queue_editor.png)
 
 **Files added later.** When a step has choices made file by file (Aspect ratio per file, Sync per
-subtitle, a rule of Correct SRT on some subtitles) and files are added to the queue after those
+subtitle, a rule of Correct SRT & ASS on some subtitles) and files are added to the queue after those
 choices, the program asks to make the choices for the new files too: **Make the choices...** opens
 the workflow editor, **Later** leaves it for now. At the start it asks again for the files still
 without choices: **Go on like this** (the new files get the common value of the step, or stay out
@@ -503,7 +506,8 @@ language, and sorts the subtitles into three types:
 | Extra audio languages | Empty by default. Other audio tracks to keep, after the main one: see [Extra languages](#extra-languages) below. |
 | Also the subtitles of these languages | Off by default. Also takes the subtitles of the extra languages. |
 | Extract forced / regular / SDH subtitles | Which subtitle types you want. The other subtitle steps follow these choices. |
-| Convert ASS/SSA subtitles to SRT | On by default: styled subtitles (ASS, SSA, and MP4 / WebVTT text) become plain SRT; italics and bold are kept, colours, position and fonts are lost. Off: ASS and SSA stay as they are, identical to the original, and reach the final file with their style and fonts (see [Fonts of ASS subtitles](#fonts-of-ass-subtitles); MP4 / WebVTT text still becomes SRT). The SRT steps (Correct SRT, Sync subtitles, Create missing subtitles) leave an ASS unchanged, and the rules preview says so. |
+| Convert ASS/SSA subtitles to SRT | On by default: styled subtitles (ASS, SSA, and MP4 / WebVTT text) become plain SRT; italics and bold are kept, colours, position and fonts are lost. Off: ASS and SSA stay as they are, identical to the original, and reach the final file with their style and fonts (see [Fonts of ASS subtitles](#fonts-of-ass-subtitles); MP4 / WebVTT text still becomes SRT). The SRT steps (Correct SRT & ASS, Sync subtitles, Create missing subtitles) leave an ASS unchanged, and the rules preview says so. The ASS position codes left in an SRT, such as `{\an8}`, are always taken away (a player would show them as text). |
+| Same subtitle in ASS and SRT | Use the ASS (default) or the SRT when a video has the same subtitle (the forced one, say) in both formats; also the one burned in with hardsub. An ASS used this way keeps its style even with *Convert ASS/SSA subtitles to SRT* on. Before the start a box lists those videos, with a line of each, and lets you change it for each video; the watched folder uses this choice. |
 | *Advanced*: SDH threshold, Forced: lines per minute | How a subtitle is recognised as SDH or forced when the video does not say it (see below). |
 
 How the type is chosen, in this order:
@@ -537,7 +541,7 @@ original one). For each language the best track is taken, leaving out commentari
   video waits for all its tracks before the merge.
 - With **Also the subtitles of these languages** their forced / regular / SDH subtitles (as
   ticked above) go into the file too, as they are, after the ones of the main language and never
-  on by default (`English forced`, `English regular`). The subtitle steps (Correct SRT, Create
+  on by default (`English forced`, `English regular`). The subtitle steps (Correct SRT & ASS, Create
   missing subtitles, OCR) do not touch them; *Synchronize subtitles* does, like every subtitle of
   the video. With the hardsub they are not muxed, like the other subtitles.
 
@@ -576,7 +580,7 @@ that video**, not to the rest of the workflow:
 
 What the subtitle steps do with the chosen subtitle:
 
-- in the **workflow language**: it goes through **Correct SRT files**, but **Create missing
+- in the **workflow language**: it goes through **Correct SRT & ASS**, but **Create missing
   subtitles** does not turn it into a forced one (it stays as it is);
 - in **another language**: no step changes it;
 - in both cases **Synchronize subtitles** applies to it, with the values of the other subtitles
@@ -662,7 +666,7 @@ from it. When SDH is not ticked in the extraction, the sound descriptions are re
 
 #### Transcribe audio to subtitles
 
-Creates the subtitle of the videos that have none in the language of *Extract audio and subtitles*, by listening to the audio (speech to text, with the Whisper model). The result is the **regular** subtitle, which then goes through *Create missing subtitles*, *Correct SRT files* and *Synchronize subtitles* like the others.
+Creates the subtitle of the videos that have none in the language of *Extract audio and subtitles*, by listening to the audio (speech to text, with the Whisper model). The result is the **regular** subtitle, which then goes through *Create missing subtitles*, *Correct SRT & ASS* and *Synchronize subtitles* like the others.
 
 The parameters list the videos of the input folder (or of the queue) **without a subtitle in that language**, with their length and audio languages. Tick the videos to transcribe, or use **Select all** / **Deselect all**: at the start none is ticked, and the ticks are not saved in presets. A video whose subtitle in the language is an **image** (DVD, Blu-ray) is listed, in orange, only when the workflow has no OCR: the OCR reads the real subtitle of the disc, more accurate than a transcription, and **Add the OCR to the workflow** adds that step with one click. The check before the start warns when no video is ticked or a ticked video has an image subtitle.
 
@@ -674,7 +678,7 @@ The parameters list the videos of the input folder (or of the queue) **without a
 
 #### Translate subtitles
 
-Creates the subtitle in the language of *Extract audio and subtitles* by translating a text subtitle the video already has in another language (machine translation on the PC with the MADLAD-400 model, or with DeepL and your key). The types the source has (forced, regular, SDH) and the extraction keeps are translated; they then go through *Create missing subtitles*, *Correct SRT files* and *Synchronize subtitles* like the others, and in the final file the track says **(translated)** in its name (for example `Italian regular (translated)`). When the source has only an SDH subtitle, the regular is made from it too (without the sounds and the names of the speakers); a sentence the two have in common is translated once (with DeepL it is counted once).
+Creates the subtitle in the language of *Extract audio and subtitles* by translating a text subtitle the video already has in another language (machine translation on the PC with the MADLAD-400 model, or with DeepL and your key). The types the source has (forced, regular, SDH) and the extraction keeps are translated; they then go through *Create missing subtitles*, *Correct SRT & ASS* and *Synchronize subtitles* like the others, and in the final file the track says **(translated)** in its name (for example `Italian regular (translated)`). When the source has only an SDH subtitle, the regular is made from it too (without the sounds and the names of the speakers); a sentence the two have in common is translated once (with DeepL it is counted once).
 
 The parameters list the videos of the input folder (or of the queue) **without a subtitle in that language but with a text subtitle in another one**, with their length and subtitle languages. Tick the videos to translate, or use **Select all** / **Deselect all**: at the start none is ticked, and the ticks are not saved in presets. **Translate from**: *Automatic* takes English when the video has it, then French, German, Spanish, Italian, Portuguese, then the first other language; *This language* translates only from the one you choose.
 
@@ -727,12 +731,13 @@ caption, a title) when both conditions are true:
 `À`) count as capitals. From a subtitle line with a writing and some dialogue, only the
 writing is kept; lines without letters, such as `1985`, stay too.
 
-#### Correct SRT files
+#### Correct SRT & ASS
 
 Cleans the subtitles automatically: encoding errors (`Ã¨` → `è`), HTML and ASS tags, credits at
 the end, typographic quotes and double spaces and, only on Italian subtitles (the subtitle language
 of Extraction), the apostrophes used as accents (`e'` → `è`, `perchè` → `perché`). Each of these
 corrections can be turned off in the advanced settings.
+An ASS subtitle kept as it is (*Convert ASS/SSA subtitles to SRT* off) is not changed, except the credits at the end, which are taken away from it too (so they are not burned in with hardsub).
 
 - **Minimum duration of the lines** and **Maximum reading speed** (off by default; 1 s and 20
   characters a second are advised): a line shown too briefly stays on screen longer, never up to the
@@ -767,8 +772,8 @@ Puts the original video, the audio of the audio step and the subtitles into a ne
 re-encoding. The tracks get clear names, such as `Eng AC3 5.1` and `English forced`; the
 [extra languages](#extra-languages) follow the main ones. If a type
 has both a text and an image subtitle, the text one is used. The attachments of the original
-(the fonts of its ASS subtitles, a cover) stay in the new file; for fonts the video lacks see
-[Fonts of ASS subtitles](#fonts-of-ass-subtitles).
+(the fonts of its ASS subtitles) stay in the new file; for fonts the video lacks see
+[Fonts of ASS subtitles](#fonts-of-ass-subtitles). They stay only if an ASS subtitle stays in the file: with the subtitles burned in or converted to SRT they are left out. A cover picture is never kept: media servers find it from the name.
 
 | Setting | |
 |---|---|
@@ -821,7 +826,7 @@ that disconnects for a moment), the encoded video is kept and the merge is tried
 5, 15, 30, 60 and 120 seconds; the log says `The output folder cannot be written (disk
 disconnected?): trying again in 15 s`. The same happens when *Merge* moves the final files.
 
-The attachments of the original (fonts, cover) are kept in the final file, as with *Merge*.
+The fonts of the original reach the final file as with *Merge* (only with an ASS subtitle in it; no cover).
 
 ##### Picture: deinterlace, black bars, grain
 
@@ -1112,13 +1117,13 @@ The movies too have a row each (up to 30; with more, only how many), with the po
 
 **Title from the file name**: when TMDB has no title of an episode in the language, the title written in the file name is used (`La.cicogna.S01E01.Arriva.il.bambino` → *Arriva il bambino*), with accents and apostrophes put back from the word list of the language (`Perche.la.citta` → *Perché la città*, `Cera.una.volta` → *C'era una volta*); only then the choice of **Titles missing in the language**. These names are orange in the preview.
 
-**More tokens**, for movies and episodes: from the original name `{source}` (WEB-DL, BluRay...), `{release_info}` (the whole technical part) and `{group}`; from the finished file, read when it is renamed and so always right after an encode, `{resolution}`, `{vcodec}`, `{audio}`, `{languages}`, `{hdr}`. **Character instead of the spaces** (empty by default): with a dot, `The Expanse - S01E05 - Title` becomes `The.Expanse.S01E05.Title`. There is one for the movies (Movies box) and one for the episodes (TV series box).
+**More tokens**, for movies and episodes: from the original name `{source}` (WEB-DL, BluRay...), `{release_info}` (the whole technical part) and `{group}`; from the finished file, read when it is renamed and so always right after an encode, `{resolution}`, `{vcodec}`, `{audio}`, `{languages}`, `{hdr}`. **Character instead of the spaces** (empty by default): with a dot, `The Expanse - S01E05 - Title` becomes `The.Expanse.S01E05.Title`. There is one for the movies (Movies box) and one for the episodes (TV series box). The commas between words go too (`Mickey, home alone` → `Mickey.home.alone`).
 
-**Names to check** (Tools menu, and by itself at the end of a workflow that left some): the movies and episodes not found for sure keep their names and are listed here, with the candidates of TMDB; **Search TMDB...** finds another one. **Use this one** renames the final file, the original (unless in seed) and the copies uploaded to the servers, also into the folder of the new name (a folder per movie); a server that does not answer keeps the entry for a later try. For a word right with and without the accent (*e* / *è*, *si* / *sì*) in a title from a file name, the program asks DeepL (with your key) or the translation model on the PC, on the CPU, and takes the answer only when it has the same letters. An episode of a known series that TMDB does not have (a broadcast that splits the episodes differently) is named all the same, with the series from TMDB and the title of the file (or "Episode 81"), and it waits here too.
+**Names to check** (Tools menu, and by itself at the end of a workflow that left some): the movies and episodes not found for sure keep their names and are listed here, with the candidates of TMDB; **Search TMDB...** finds another one. **Use this one** renames the final file, the original (unless in seed) and the copies uploaded to the servers, also into the folder of the new name (a folder per movie); a server that does not answer keeps the entry for a later try. For a word right with and without the accent (*e* / *è*, *si* / *sì*) in a title from a file name, the program asks DeepL (with your key) or the translation model on the PC, on the CPU, and takes the answer only when it has the same letters. An episode of a known series that TMDB does not have (a broadcast that splits the episodes differently) is named all the same, with the series from TMDB and the title of the file (or "Episode 81"), and it waits here too. Several episodes of the same series can be selected together (Ctrl or Shift): one **Search TMDB...** or one candidate is used for all of them, after a preview of the new names (movies one at a time).
 
 **Files with only the title** (`Tabula rasa.mkv`, without `S01E01`): the files of one folder make one group, named after the folder. Once the series is chosen with **Search TMDB...**, season and episode of every file are found from its title, compared with the titles of every season (in the language of the titles, the fallback one and English; capitals, accents, apostrophes and technical words such as `1080p` do not count). A file with two titles in a row is a double episode (`S04E01-E02`). A title not found, or close to two episodes, is not renamed (red in the preview), and the preview lists at the bottom the episodes of those seasons that have no file. The folder is not remembered (the next files put in it can be another series), but the series is remembered under its TMDB names: a later season with the name in the files (`I.Woke.Up.A.Vampire.S03E01`) is matched by itself. With another order chosen in **Numbering** (for example *Netflix Seasons*), the titles are looked for in that order and the files take its numbering (the first episode of the second Netflix season becomes `S02E01`). A name that starts with the numbers of the episodes without the season (`10-11 Title`, or `18 - Title` after **Split multi-episode file**) is matched by those numbers and its title: the season where those episodes have a title that starts with it (`10-11 The Day of Black Sun` → `S03E10-E11`).
 
-**Title and number that do not agree**: when the name has both the number and the title of the episode and the title is surely another episode of the same season, the title wins (a version where joined episodes shift the numbering: `S03E11 Zuko Alone` that is E12 on TMDB); a title that is the common start of several episodes in a row means a file with all of them (`S03E16 Sozin's Comet` → `S03E18-E21`, then **Split multi-episode file**). In the preview these names are blue. A title not recognised (another language, a title of the release) leaves the number as it is. Also the form `1x01e02` counts as two episodes. If the titles would send two files to the same episode (the parts of a split double that both keep the title of the first episode), those files keep their numbers.
+**Title and number that do not agree**: when the name has both the number and the title of the episode and the title is surely another episode of the same season, the title wins (a version where joined episodes shift the numbering: `S03E11 Zuko Alone` that is E12 on TMDB); a title that is the common start of several episodes in a row means a file with all of them (`S03E16 Sozin's Comet` → `S03E18-E21`, then **Split multi-episode file**). In the preview these names are blue. A title not recognised (another language, a title of the release) leaves the number as it is. Also the form `1x01e02` counts as two episodes. If the titles would send two files to the same episode (the parts of a split double that both keep the title of the first episode), those files keep their numbers. With **Transfer audio and subtitles** in the workflow the final files are made from its target videos: those are the ones renamed (also when they are in another folder), and the target videos themselves keep their names.
 
 - **Series**: for each series press **Search TMDB...**, write the name (and the year, if there are several), and choose the right one from the list with the posters. The program remembers the choice: the next episodes of the same series (a new season) are matched by themselves. A series not matched keeps its names. **Preview the names...** shows every old name next to the new one before the start.
 - **Name template**: `{show}` the series, `{year}` the year, `{season}` the season (`01`), `{episode}` the episode (`05`; two episodes `05-E06`, three or more in a row `18-E21`), `{title}` the title of the episode; a button inserts each one, **Ready formats...** has the usual ones, an example below changes as you write. A `/` makes folders in the output folder, as Plex, Jellyfin and Kodi like them: `{show} ({year})/Season {season}/{show} - S{season}E{episode} - {title}`.
@@ -1140,7 +1145,7 @@ Puts the audio and the subtitles of one version of a film (the **source**: a DVD
   disc the step makes an MKV named after the disc, without re-encoding, and the next steps work on
   it: the work folder needs room for the whole film (about 25-50 GB for a Blu-ray).
   A disc without a name of its own (a folder called `1080p`) takes the name of its source.
-- **Videos to pair**: *I choose the files* (default): one box per film with the **source** and the **target** video, chosen with **...** or dropped from Explorer, also in different folders; **+ Add film** adds another one, **↔** swaps source and target, **×** removes the film. The window shows videos (MKV, MP4, AVI, MOV, WebM, TS, M2TS), `.iso` files and, for a disc in a folder, its `VIDEO_TS.IFO` (DVD) or `index.bdmv` (Blu-ray). Under each file a line tells its duration, picture and languages, so a wrong film is seen at once. The films are not saved in the presets. The check before the start stops on a missing file, the same video as source and target, a target used twice or a target in the input folder. *Two folders (TV series)*: **Source videos** and **Target videos**, paired by title and year, handy for a whole season; the check before the start shows the pairs, each can be changed, and a target video without a source is left out. The target folder must be another folder than the input folder.
+- **Videos to pair**: *I choose the files* (default): one box per film with the **source** and the **target** video, chosen with **...** or dropped from Explorer, also in different folders; **+ Add film** adds another one, **↔** swaps source and target, **×** removes the film. The window shows videos (MKV, MP4, AVI, MOV, WebM, TS, M2TS), `.iso` files and, for a disc in a folder, its `VIDEO_TS.IFO` (DVD) or `index.bdmv` (Blu-ray). Under each file a line tells its duration, picture and languages, so a wrong film is seen at once. The films are not saved in the presets. The check before the start stops on a missing file, the same video as source and target, a target used twice or a target in the input folder. *Two folders (films or TV series)*: **Source videos** and **Target videos**, paired by title and year, handy for several films or a whole season; the check before the start shows the pairs, each can be changed, and a target video without a source is left out. The target folder must be another folder than the input folder.
 - **Everything is found by comparing the two audio tracks**: music and effects are the same even
   when the languages differ. Speed (a PAL source runs 4 % faster: 25 frames per second instead of
   23.976; also 24 / 23.976), delay, and cuts: where the two versions differ (a scene more in the
@@ -1178,7 +1183,7 @@ Puts the audio and the subtitles of one version of a film (the **source**: a DVD
   picture and sound, only where there is no shot change near the cut (a dialogue shortened inside the
   same shot); *Always* or *Never*. The log tells, for every cut, where it is and how it was made.
 - **Review cuts** (with *Fade at the cuts* set to *I choose after the workflow*): no fade is made during the workflow; at the end the log says which films have cuts to review, and **Tools → Review cuts** lists every cut: where it is, how long the scene taken out was and whether it fell on a shot change. A preview plays the seconds around the cut without or with the fade, and the advised fades are already ticked. **Apply fades** adds the ticked fades to the final file, encoding again only the seconds around each cut (the AC3 / E-AC3 sound only around the cut, FLAC without loss). It works with H.264 / H.265 videos. The cuts made with the other choices are listed too, so a fade can still be added where there was none.
-- The files get the names of the target videos, so **Audio settings**, the **OCR**, **Correct SRT
+- The files get the names of the target videos, so **Audio settings**, the **OCR**, **Correct SRT & ASS
   files** and **Merge** / **Encode** work on them together with the normal videos of the input
   folder. The step comes after *Extract audio and subtitles*.
 - *Minimum match* (Advanced, 60 %): below it a film is not done (two different films, or versions
@@ -1189,13 +1194,14 @@ Puts the audio and the subtitles of one version of a film (the **source**: a DVD
 
 #### Automatic chapters
 
-Adds chapters to skip the opening theme and the end credits, Netflix style: players show them, and some skip them by themselves. The chapters are written in the file without re-encoding: after **Merge** or **Encode video** it works on the finished files, alone it makes MKV copies.
+Adds chapters to skip the opening theme and the end credits, Netflix style: players show them, and some skip them by themselves. The chapters are written in the file without re-encoding: after **Merge** or **Encode video** it works on the finished files, alone it makes MKV copies. Alone with the **same input and output folder**, it writes the chapters straight into the original MKV files (no copy, a few seconds per file; videos that are not MKV are left out, with a warning before the start).
 
-- **TV series**: the opening theme and the end credits are found by comparing each episode with the other episodes of the same series (the same sound at the start and at the end); the chapters are *Before the intro* (when the theme is not at the start), *Intro*, *Episode*, *Credits*. The end credits: the last ten minutes of each episode are looked at half a second at a time (black, cards, speech, movement) and compared with the other episodes of the season, picture and sound (the credits, the logos and the ending song are the same in every episode); a small model learned on 226 episodes of 25 series chooses the start, then it goes on the exact frame. Each time you save the end credits of an episode in **Chapters to check**, the model learns from it (folder `credits_learning` in the data folder) and does better with your series. The opening themes you save (or accept with **All right**) are kept too, in the folder `intro_learning`, for a future model of the opening theme: they stay on this PC and nothing learns from them yet. With **Preferences → Contributions** switched on (off by default) these corrections are also sent to the project, only as numbers (no picture, sound or file name): we check and test the corrections of everyone, and the improved model comes with a new version. The episodes already finished in the output folder are compared too (a watched folder brings a season a few episodes at a time). An opening theme that starts with a cut to black starts on the first black frame too, and the episodes already renamed (with "_" in place of ":") count as the same series. The opening theme is looked for in the first 15 minutes of the episode. The other episodes are looked for in the sub-folders too (a library where the finished ones were moved), the nearest first; an episode not sure takes the chapters of the nearest episode of the season that has them (also a short logo as the opening theme).
+- **TV series**: the opening theme and the end credits are found by comparing each episode with the other episodes of the same series (the same sound at the start and at the end); the chapters are *Before the intro* (when the theme is not at the start), *Intro*, *Episode*, *Credits*. The end credits: the last ten minutes of each episode are looked at half a second at a time (black, cards, speech, movement) and compared with the other episodes of the season, picture and sound (the credits, the logos and the ending song are the same in every episode); a small model learned on 226 episodes of 25 series chooses the start, then it goes on the exact frame. Each time you save the end credits of an episode in **Chapters to check**, the model learns from it (folder `credits_learning` in the data folder) and does better with your series. The opening themes you save (or accept with **All right**) are kept too, in the folder `intro_learning`, for a future model of the opening theme: they stay on this PC and nothing learns from them yet. With **Preferences → Contributions** switched on (off by default) these corrections are also sent to the project, only as numbers (no picture, sound or file name): we check and test the corrections of everyone, and the improved model comes with a new version. The episodes already finished in the output folder are compared too (a watched folder brings a season a few episodes at a time). An opening theme that starts with a cut to black starts on the first black frame too, and the episodes already renamed (with "_" in place of ":") count as the same series. The opening theme is looked for in the first 15 minutes of the episode. The other episodes are looked for in the sub-folders too (a library where the finished ones were moved), the nearest first; an episode not sure takes the chapters of the nearest episode of the season that has them (also a short logo as the opening theme). When you save an opening theme from 0:00:00 that the program had found later (the logo and the same introduction talk of every episode belong to it, as in Dragon Ball DAIMA), it remembers it for that series and puts the theme of its next episodes at 0:00:00 too; moving the theme away from 0:00:00 takes the rule back. A series with a different summary before the theme in each episode keeps it apart. When the end credits are followed by something else (an anime ending of 90 s, then a short part of the episode or the preview of the next one), the credits end on the cut that closes the ending and *Episode* starts again there; for a series with credits of another length, save one episode with its end in **Chapters to check** and the program learns that length for the series. When the model is not sure, the picture comes first, as for a movie: from the end backwards, the cut from the picture to the black with the credits on it; when the credits are not on black (an anime ending in colour), the start of the ending music that is the same in the other episodes, on the first frame where the pictures are the same too. The other episodes are also looked for in every output folder of the preferences and of the watched folders, when its disk is connected.
 - **Movies**: the start of the movie and the end credits, found from the picture (black frames with white or grey text up to the end).
 - Every chapter has a name in the language of the audio and one in English (*Intro*, *Credits*), the names some players and skip-intro tools look for. They are standard Matroska chapters: Kodi, VLC, mpv, Infuse, Jellyfin, Plex, Emby and TV players read them; an IPTV panel that re-encodes to HLS / TS loses them.
 - **Chapters already in the file**: kept with the new ones added (those a few seconds from a new chapter go), or replaced.
-- The files it is not sure about (the theme found in one other episode only, credits not found, a pilot without the theme, a movie whose credits are not on a clean black) go to **Chapters to check** (Tools menu, and by itself at the end of the workflow): for the opening theme and the end credits you mark two frames each, **Start** (the first frame of the theme or of the credits) and **End** (the first frame after it, where the episode starts again; empty for credits that go to the end of the file), moving through the video with the buttons (10 s, 1 s, one frame) or by clicking the bar of the file, with **Here** to take the position and **Go** to look at a point; the chapters that will be written are shown in words, and **Save chapters** writes them in the file, without re-encoding. Once you save the chapters of an episode, the same opening theme and end credits are looked for in the other episodes of the same series and season in the list, from the sound and checked on the pictures: where they match the chapters are written by themselves, the others stay in the list with the points already proposed (another season is never touched). With **Add folder...** and **Add files...** you can also put MKV files there yourself (a whole season, for example), to give them their chapters this way: the chapters already in a file stay, except the ones near the new points. The **Play** button (or the Space key) plays the file from the position with its sound, to hear where the theme or the credits begin; **Pause** stops it there, and the position is the moment you heard. With *Upload to server* in the workflow, a file of this list is uploaded only after the check (when you save its chapters, press **All right**, or the season gives it its chapters), so it is never uploaded twice; after several workflows, queues and rounds you can check them all together at the end.
+- **Chapters the release already has** (many anime and web releases): they are not taken as they are, because they are often rounded to the second or a few seconds off. The step looks for the theme and the credits itself, then compares them with those chapters, each moved to the nearest cut: when they agree the episode is sure and becomes an example the student learns from (kept only on this PC, it weighs less than your corrections); when the end credits do not agree the episode goes to **Chapters to check**. Chapters written by an earlier run of this step are never used.
+- The files it is not sure about (the theme found in one other episode only, credits not found, a pilot without the theme, a movie whose credits are not on a clean black) go to **Chapters to check** (Tools menu, and by itself at the end of the workflow): for the opening theme and the end credits you mark two frames each, **Start** (the first frame of the theme or of the credits) and **End** (the first frame after it, where the episode starts again; empty for credits that go to the end of the file), moving through the video with the buttons (10 s, 1 s, 10 frames, one frame) or by clicking the bar of the file, with **Here** to take the position and **Go** to look at a point; the chapters that will be written are shown in words, and **Save chapters** writes them in the file, without re-encoding. Once you save the chapters of an episode, the same opening theme and end credits are looked for in the other episodes of the same series and season in the list, from the sound and checked on the pictures: where they match the chapters are written by themselves, the others stay in the list with the points already proposed (another season is never touched). With **Add folder...** and **Add files...** you can also put MKV files there yourself (a whole season, for example), to give them their chapters this way: the chapters already in a file stay, except the ones near the new points. The **Play** button (or the Space key) plays the file from the position with its sound, to hear where the theme or the credits begin; **Pause** stops it there, and the position is the moment you heard. With *Upload to server* in the workflow, a file of this list is uploaded only after the check (when you save its chapters, press **All right**, or the season gives it its chapters), so it is never uploaded twice; after several workflows, queues and rounds you can check them all together at the end.
 
 ## 7. Subtitles in depth
 
@@ -1207,7 +1213,7 @@ Inside a workflow the subtitles are named `<video>_sub_<type>.<extension>`, for 
 
 ### Custom rules
 
-**Correct SRT files → Custom rules → Edit rules...** opens the rules window.
+**Correct SRT & ASS → Custom rules → Edit rules...** opens the rules window.
 
 ![Custom rules](images/rules.png)
 
@@ -1239,7 +1245,7 @@ In **Subtitle:** choose what to test the rules on:
 - **Sample text**: an example you can edit. All the active rules apply.
 - **A subtitle of the workflow**: the app takes it from the video, exactly as the extraction
   step will, or creates it as *Create missing subtitles* will. The preview then shows
-  **exactly** what *Correct SRT files* will do to it: the automatic corrections (tick
+  **exactly** what *Correct SRT & ASS* will do to it: the automatic corrections (tick
   *Automatic corrections*) and only the rules that apply to that subtitle. It takes a few
   seconds for a big file; videos with only image subtitles are read with the OCR (about a
   minute).
@@ -1586,7 +1592,7 @@ On Windows, in `%APPDATA%\SequentiaNexus\`:
 | `logs\` | The saved logs, if turned on |
 | `ocr\` | The downloaded OCR languages |
 | `stt\` | The speech-to-text and translation models and the NVIDIA libraries |
-| `srt_rules\` | The saved rules of *Correct SRT files* |
+| `srt_rules\` | The saved rules of *Correct SRT & ASS* |
 | `requirements.json` | The last requirements check |
 | `license.json` | The license activated on this PC (the activation is protected by Windows) |
 | `steps\` | The steps received from the license server, encrypted |

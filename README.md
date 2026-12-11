@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.95.3-0e639c">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.96.12-0e639c">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0e639c">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-d08a1e">
 </p>
@@ -110,7 +110,7 @@ every video in a folder. The result is a clean MKV with the audio and subtitles 
   recognised from their names, sub-folders are read at every level, samples and extras left out.
 - **Watched folder**: the new videos of your download folder (JDownloader's *Extract to*, or any
   other) are processed by themselves once the downloads are over, with the workflow you chose;
-  videos that need a choice wait for you, nothing is done twice, and the program can stay next to
+  several watched folders, each with its own workflow and output; videos that need a choice wait for you, nothing is done twice, and the program can stay next to
   the clock.
 - **Pause and resume** a run, see the **time left** and the encode speed, put the PC to
   **sleep, hibernate it or shut it down when done**; the workflow runs at low priority, so the PC
