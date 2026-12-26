@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.96.29-0e639c">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.98.6-0e639c">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0e639c">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-d08a1e">
 </p>
@@ -60,15 +60,17 @@ every video in a folder. The result is a clean MKV with the audio and subtitles 
   `Film Title (2020)`, found by themselves, with your own templates (folders for Plex, Jellyfin,
   Kodi too, and tokens such as the resolution and the codecs read from the finished file) and the
   titles in your language; series numbered differently (a Netflix release in two seasons) follow
-  TMDB's alternative orders.
+  TMDB's alternative orders. Files of any folder can also be renamed on their own, without a
+  workflow, together with their copies on your servers.
 - **Films split in parts joined**: `Film CD1.avi` + `Film CD2.avi` become one MKV without re-encoding,
   recognised from the name and confirmed before the start.
 - **Multi-episode files split**: `S04E01-E02` or `18-21 - Title` becomes one file per episode, re-encoding only a few seconds
   around the cuts; the opening theme and the end credits are found from the other episodes
   and copied where they are missing, every cut previewed with and without a fade.
 - **Automatic chapters**: Netflix-style chapters to skip the opening theme and the end credits,
-  found by comparing the episodes of a series (and from the picture in films), named in the audio
-  language and in English, written without re-encoding; the uncertain ones are reviewed with the frames.
+  found by comparing the episodes of a series (and from the picture in films), named for Jellyfin's
+  Skip buttons or with your own names in any language, marked with the Matroska skip type, written
+  without re-encoding; the uncertain ones are reviewed with the frames.
 - **Subtitle translation**: a subtitle in another language translated on the PC (MADLAD-400)
   or with DeepL and your own key, by whole sentences put back on the original timing; in a dubbed
   film the subtitle follows the words of the dub; the track says "(translated)".
